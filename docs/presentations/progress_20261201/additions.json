@@ -1,0 +1,123 @@
+{
+  "star": {
+    "title": "A better patient shortlist is the goal",
+    "subtitle": "STAR overview: Situation, Task, Action, Result",
+    "rows": [
+      [
+        "Situation",
+        "The current AutoML approach provides a starting point. We are testing whether richer patient histories improve who gets prioritised."
+      ],
+      [
+        "Task",
+        "Find more relevant patients within the same review capacity, and establish the evidence needed for a fair production comparison."
+      ],
+      [
+        "Action",
+        "Compared history-based models and timing features on shared validation records. Checked repeatability and prepared a tuned challenger."
+      ],
+      [
+        "Result",
+        "NLP fusion leads the current development shortlist. Business value still needs unique-patient and operational testing."
+      ]
+    ],
+    "footer": "Development findings only. The tuned challenger has not yet run on project data. Production verification remains pending.",
+    "cues": [
+      "Introduce the work as a prioritisation study. A better development ranking gives us a reason to test a business improvement, not a measured outreach or treatment benefit.",
+      "Use the section labels to follow the story. The detailed experiment settings remain at the end."
+    ],
+    "sources": [
+      "Experiment summary, reports/experiment_summary.md, established results and pending challenger status.",
+      "Prior stakeholder report, 24 November 2026, slides 2, 8â€“14 and 19â€“21. Evidence index: docs/presentations/progress_20261124/evidence.json."
+    ]
+  },
+  "comparison": {
+    "title": "LightGBM and NLP fusion: business trade-offs",
+    "subtitle": "A stronger shortlist must justify the effort of adopting it",
+    "rows": [
+      [
+        "Business question",
+        "Static LightGBM",
+        "NLP fusion"
+      ],
+      [
+        "What does it offer?",
+        "A familiar baseline for deciding whether added complexity earns its place.",
+        "Stronger development evidence for a focused shortlist when review capacity is limited."
+      ],
+      [
+        "What could change for teams?",
+        "Closer fit with the current tabular workflow and operating practices.",
+        "Potentially more useful records per review, with additional integration and monitoring."
+      ],
+      [
+        "What is the trade-off?",
+        "Workflow continuity, with fewer positive records in the development shortlist.",
+        "Potential prioritisation gain, balanced against added operating effort."
+      ],
+      [
+        "What must a pilot prove?",
+        "A fair reference on the same eligible patients and an agreed review capacity.",
+        "More unique relevant patients at acceptable cost and reliable delivery."
+      ]
+    ],
+    "footer": "Static LightGBM here is the development control. Production superiority, outreach response and treatment benefit remain unverified.",
+    "cues": [
+      "The business choice is whether a more useful shortlist earns back the effort of integrating and running it. We have not measured comparative operating cost or outreach impact.",
+      "Keep the development LightGBM control distinct from the frozen production model. Repeat patient records do not automatically mean more unique people."
+    ],
+    "sources": [
+      "Prior stakeholder report, 24 November 2026, slides 8â€“9 and 12â€“13, development comparison and implementation proposals.",
+      "Experiment summary, reports/experiment_summary.md. Operational fit is an inference from the proposed implementation paths, not a measured cost comparison."
+    ]
+  },
+  "order": [
+    1,
+    "star",
+    3,
+    19,
+    21,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    18,
+    9,
+    "comparison",
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    20
+  ],
+  "sections": [
+    "",
+    "STAR overview",
+    "Situation",
+    "Situation",
+    "Task",
+    "Action",
+    "Action",
+    "Action",
+    "Action",
+    "Action",
+    "Result",
+    "Result",
+    "Result",
+    "Result",
+    "Result",
+    "Result",
+    "Next steps",
+    "Next steps",
+    "Next steps",
+    "Experiment details",
+    "Experiment details",
+    "Experiment details",
+    "Evaluation reference"
+  ]
+}

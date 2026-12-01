@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-01",
+  "source_deck": "reports/presentations/TAK861_Progress_20261124.pptx",
+  "prior_evidence": "../progress_20261124/evidence.json",
+  "results_register": "reports/experiment_summary.md",
+  "scope": "Added a STAR overview and a business comparison, reordered the existing narrative, and retained established benchmark results. No new model experiment executed.",
+  "new_slides": {
+    "2": "STAR summary of the existing evidence and pending decisions",
+    "16": "Business comparison of the development static LightGBM control and NLP fusion. Operating fit is a proposal-based inference. Cost, unique-patient value, outreach and treatment outcomes remain unmeasured."
+  },
+  "sections": {
+    "2": "STAR overview",
+    "3-4": "Situation",
+    "5": "Task",
+    "6-10": "Action",
+    "11-16": "Result",
+    "17-19": "Next steps",
+    "20-22": "Experiment details",
+    "23": "Evaluation reference"
+  },
+  "preservation": "Imported the original PPTX. Retained tables and chart values, restored embedded workbook values and formulas, and added explicit workbook fonts and source notes. Quarter-point subtitle, folio and chart-label sizes rounded to half points for export compatibility.",
+  "visual_review": "Reviewed the new slides at full size and scanned the complete deck against the original. A conservative table-height warning on slide 16 is less than one pixel and has no visible overlap. Native PowerPoint application behavior was not independently tested."
+}
