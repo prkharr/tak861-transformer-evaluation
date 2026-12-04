@@ -1,0 +1,32 @@
+{
+  "prepared": "2026-12-04",
+  "meeting": "2026-12-16, inferred from the transcript's December scheduling discussion",
+  "reference_deck": "reports/presentations/TAK861_Progress_20261201.pptx",
+  "results_register": "reports/experiment_summary.md",
+  "prior_evidence": "../progress_20261201/evidence.json",
+  "scope": "Four-slide executive condensation for the requested 20-minute discussion. No new experiment or production change.",
+  "slide_mapping": {
+    "1": "Initial problem; previous deck slides 2, 7, 16–18",
+    "2": "High-level completed experiment groups; previous deck slides 6–10, 12, 19–22",
+    "3": "One baseline comparison; previous deck slides 4, 11, 14–16, 23",
+    "4": "Two implementation paths, feature-first preferred; previous deck slides 16–19 and last-call transcript"
+  },
+  "facts": {
+    "static_lift10": 2.532829,
+    "nlp_lift10": 2.953506,
+    "displayed_relative_gain_percent": 16.6,
+    "static_positive_snapshots_captured": 289,
+    "nlp_positive_snapshots_captured": 337,
+    "selected_snapshots": 6797,
+    "unit": "patient-date snapshot, not unique patient",
+    "status": "development validation, used for checkpoint selection; TEST not scored; production comparison unverified"
+  },
+  "review": {
+    "claude_session": "https://claude.ai/chat/92353b7b-7635-49fa-b707-c86ecd08d5b7",
+    "scope": "Text-only wording and business framing review of the four-slide outline; no repository or private-data access requested.",
+    "adopted": ["Decision preview on slide 1", "Question-led experiment summary", "One comparison with review-capacity meaning", "Grouped limitations", "Explicit separation between measured fusion result and proposed feature pilot"],
+    "factual_authority": "Established project results, not the language-model review"
+  },
+  "design": "Retains the prior deck's Arial typography, 16:9 dimensions, navy/teal palette and open layout. New editable four-slide condensation; detailed deck preserved separately.",
+  "pending": ["Combined challenger run", "Independent evaluation", "Production lift verification", "Measured unique-patient and operational benefit"]
+}

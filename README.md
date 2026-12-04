@@ -11,7 +11,8 @@ The development challenger has **not yet been run on project data**. Its results
 | [Established experiments](notebooks/established_experiments/README.md) | Input preparation and the count, static fusion, NLP fusion and timing comparisons | Existing development evidence; do not rebuild inputs merely to run the challenger. |
 | [Utilities](notebooks/utilities/README.md) | Optional feature selection and experiment tracking | Not prerequisites for the challenger. |
 | [Experiment summary](reports/experiment_summary.md) | Results, conclusions and pending work | Aggregate findings only; no patient data. |
-| [Latest presentation](reports/presentations/TAK861_Progress_20261201.pptx) | Stakeholder report dated 1 December 2026 | STAR narrative, LightGBM versus NLP fusion business comparison, implementation options and comparison limitations. |
+| [Latest presentation](reports/presentations/TAK861_Executive_20261216.pptx) | Four-slide discussion for 16 December 2026 | Problem, experiments, baseline comparison and two paths; feature-first AutoML pilot preferred. |
+| [Detailed presentation](reports/presentations/TAK861_Progress_20261201.pptx) | Reference and backup dated 1 December 2026 | Full experiment details, STAR narrative, business comparison and evaluation limitations. |
 | [Archive](archive/README.md) | Earlier notebook routes and superseded presentations | Historical reference, not the default run path. |
 
 There are **11 active notebooks**: six established experiments, three challenger stages and two optional utilities. Older notebooks remain available in the archive and Git history.
