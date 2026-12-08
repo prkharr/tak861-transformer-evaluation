@@ -1,31 +1,37 @@
 {
   "notebooks": [
     {
-      "notebook": "11_challenger_evidence_and_input_audit.ipynb",
+      "notebook": "01_input_audit.ipynb",
       "code_cells": 5,
       "sf_values_blank": true,
       "syntax": "pass",
       "embedded_hash": "pass",
-      "sha256": "1382f87985b182807bc72e1f9922533005c2e3b5d8e8d6dce053dcae7ee33af7"
+      "source_matches_modules": true,
+      "parent_configuration_and_loader_unchanged": true,
+      "sha256": "6b7af2cb8fcccb315bb71e54e7dfe860cbc5d205b769129e43d6f34ff962846b"
     },
     {
-      "notebook": "12_challenger_tuning_and_blend.ipynb",
+      "notebook": "02_tuning_and_blend.ipynb",
       "code_cells": 4,
       "sf_values_blank": true,
       "syntax": "pass",
       "embedded_hash": "pass",
-      "sha256": "e0dfb22f149455d2db2bc186022ff5a4d185c201d74032b80636bb23b00b6194"
+      "source_matches_modules": true,
+      "parent_configuration_and_loader_unchanged": true,
+      "sha256": "c0d97af6bae3e1137efe66482c4f21d2c208648f1a89b7ff6edefa30547bb38c"
     },
     {
-      "notebook": "13_challenger_validation_report.ipynb",
+      "notebook": "03_validation_report.ipynb",
       "code_cells": 4,
       "sf_values_blank": true,
       "syntax": "pass",
       "embedded_hash": "pass",
-      "sha256": "ad1d02cf19d5583dc3132266408b79ac0d0fd6f341c115c0621da70fc6bc66db"
+      "source_matches_modules": true,
+      "parent_configuration_and_loader_unchanged": true,
+      "sha256": "581ca5ac8ede050765507882fa8a45536fd3434ab4a6cf410acd66598f7ae8a3"
     }
   ],
-  "local_tests": "3 tests passed; real synthetic LightGBM/PyTorch end-to-end run and resume",
+  "local_tests": "not run by this structural validator; see separate test receipt",
   "private_databricks_run": "not executed",
   "clinical_uplift": "not established"
 }

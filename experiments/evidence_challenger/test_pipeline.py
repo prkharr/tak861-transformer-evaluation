@@ -57,7 +57,24 @@ class PipelineTests(unittest.TestCase):
                 self.assertIsNone(args[7], 'Outer/final labels were passed into a fixed-round fit')
             return real_fit(*args,**kwargs)
         with patch.object(p,'grids',return_value=small), patch.object(p,'fit',side_effect=guarded_fit):
+            # Simulate a budget stop after a completed checkpoint and before
+            # the next fit; resume must reuse the published stage unchanged.
+            completed_fits=0
+            def interrupted_fit(*args,**kwargs):
+                nonlocal completed_fits
+                if completed_fits == 1:
+                    raise TimeoutError('Simulated overnight budget stop')
+                result=guarded_fit(*args,**kwargs)
+                completed_fits+=1
+                return result
+            with patch.object(p,'fit',side_effect=interrupted_fit):
+                with self.assertRaisesRegex(TimeoutError,'overnight'):
+                    p.run(*args)
+            self.assertFalse(any(name.endswith('_COMPLETE') for name in wh.tables))
+            checkpoint_name=next(name for name in wh.tables if name.endswith('_F0_STATIC_LGBM_T00'))
+            checkpoint_blob=wh.tables[checkpoint_name]['bundle.zip']
             table,report=p.run(*args)
+            self.assertEqual(wh.tables[checkpoint_name]['bundle.zip'],checkpoint_blob)
             self.assertEqual(report['status'],'COMPLETE_DEVELOPMENT')
             self.assertEqual(len(report['rows']),5)
             cfg['seconds']=600

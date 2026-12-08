@@ -35,6 +35,24 @@ for name,source in CHALLENGER_SOURCES.items():
 challenger,timing,pilot=[challenger_modules[n] for n in ('challenger','timing','pilot')]
 CHALLENGER_SETTINGS=dict(seconds=28800,device='auto',threads=8,bootstrap=2000)
 EXACT_CHANNELS={'study':'','diagnosis':''}  # Auto-resolve only an unambiguous dictionary match.
+
+# Check the driver runtime before reading the large frozen tensor bundle.
+import importlib, importlib.metadata, shutil
+for package in ('numpy','pandas','sklearn','torch','lightgbm','matplotlib'):
+    importlib.import_module(package)
+runtime_versions={name:importlib.metadata.version(name)
+    for name in ('numpy','pandas','scikit-learn','torch','lightgbm','matplotlib')}
+if not wh._has_artifact_jvm():
+    raise RuntimeError('Classic Spark compute with JVM access is required for atomic artifact publication')
+import torch
+resolved_device=('cuda' if torch.cuda.is_available() else 'cpu') if CHALLENGER_SETTINGS['device']=='auto' else CHALLENGER_SETTINGS['device']
+if str(resolved_device).startswith('cuda') and not torch.cuda.is_available():
+    raise RuntimeError('Configured CUDA device is unavailable; attach GPU compute or select CPU explicitly')
+print('Runtime versions:',runtime_versions)
+print('Challenger device:',resolved_device,'| driver scratch free GiB:',round(shutil.disk_usage(SCRATCH_DIRECTORY).free/2**30,1))
+print('Training budget (hours):',CHALLENGER_SETTINGS['seconds']/3600,'| completed stages are resumable')
+if resolved_device=='cpu':
+    print('CPU execution is supported; the full grid may require several overnight resumptions.')
 ''')
     common=[md('''# Evidence-based development challenger
 
@@ -51,11 +69,14 @@ try:
     data=load_stage()
     prep,protocol=preparation()
     audit=challenger.audit(data,prep,protocol,wf,timing,EXACT_CHANNELS)
-    if not wh._has_artifact_jvm():
-        raise RuntimeError('Classic Spark compute with JVM access is required for atomic artifact publication')
+    benchmarks,benchmark_lock=pilot.frozen_benchmarks(data,prep,protocol,wf,wh,RUN_PREFIX)
+    if 'NLP_FUSION' not in benchmarks:
+        raise ValueError('The saved NLP_FUSION incumbent is required before overnight tuning')
     print(audit['status'])
     display(pd.DataFrame(audit['population']))
     print('Timing channels:',audit['timing_channels'])
+    print('Verified frozen benchmarks:',sorted(benchmarks))
+    print('Frozen benchmark lock:',benchmark_lock)
     for item in audit['limitations']: print(item)
 finally:
     if data is not None: wf.release_inputs(data)
@@ -79,7 +100,9 @@ The eight-hour budget starts after input loading and is cooperative. Completed t
 
 OOF blend fitting uses seed 42 and each fold's locally selected model. Final predictions average three seeds using the configuration chosen by mean inner lift. This transfer of blend weights is a development hypothesis. The neural challenger uses the existing architecture with a simplified fixed-learning-rate AdamW schedule.
 
-Copy the printed `CHALLENGER_REPORT_TABLE` into notebook 13 after completion.
+Before leaving this overnight, run stage 01 successfully, attach the intended compute, and keep the same runtime/settings when resuming. The output must show a verified NLP_FUSION benchmark and the expected TRAIN/validation populations. Confirm that the driver scratch disk has capacity for the frozen tensor bundle and temporary arrays and that the warehouse is available for checkpoint writes.
+
+Copy the printed `CHALLENGER_REPORT_TABLE` into stage 03 after completion. A budget TimeoutError means rerun this stage unchanged to continue from completed checkpoints; it does not mean a complete benchmark is available. Do not run two copies with the same experiment identity at once.
 '''),code('''data=None
 try:
     data=load_stage()
@@ -94,10 +117,10 @@ finally:
 ''')]
     nb13=common+[md('''## Report saved predictions only
 
-Fill the exact report table printed by notebook 12 below. This notebook does not load tensors or retrain. Intervals compare challengers with the saved NLP incumbent on identical validation rows. The validation set has been used in prior development; intervals are conditional on fitted predictions.
-'''),code('''CHALLENGER_REPORT_TABLE=''  # Paste notebook 12's exact private report table.
+Fill the exact report table printed by stage 02 below. This notebook does not load tensors or retrain. Intervals compare challengers with the saved NLP incumbent on identical validation rows. The validation set has been used in prior development; intervals are conditional on fitted predictions.
+'''),code('''CHALLENGER_REPORT_TABLE=''  # Paste stage 02's exact private report table.
 if not CHALLENGER_REPORT_TABLE or not CHALLENGER_REPORT_TABLE.startswith(RUN_PREFIX+'_CHALLENGER_') or not CHALLENGER_REPORT_TABLE.endswith('_COMPLETE'):
-    raise ValueError('Paste the COMPLETE challenger table printed by notebook 12')
+    raise ValueError('Paste the COMPLETE challenger table printed by stage 02')
 report=challenger.report_saved(CHALLENGER_REPORT_TABLE,wf,wh,cmp,draws=CHALLENGER_SETTINGS['bootstrap'])
 display(pd.DataFrame(report['rows']).sort_values('Lift@10%',ascending=False))
 display(pd.DataFrame(report['overlap_vs_nlp']))

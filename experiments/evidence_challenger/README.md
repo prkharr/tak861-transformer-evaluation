@@ -1,6 +1,6 @@
 # Evidence-based development challenger
 
-**Not yet run on project data.** See the [current run guide](../../notebooks/final_challenger/README.md). Former notebooks 11–13 are now stages 01–03; their executable contents and artifact identities are unchanged.
+**Not yet run on project data.** See the [current run guide and overnight checklist](../../notebooks/final_challenger/README.md). Former notebooks 11–13 are now stages 01–03. The December 8 readiness update adds runtime/benchmark preflight and navigation guidance; modeling source, parent configuration and artifact identities are unchanged.
 
 Run these independent Databricks notebooks in order:
 
@@ -12,7 +12,7 @@ Fill the seven blank `sf_options` entries with the existing private connection i
 
 Use an approved Databricks runtime containing PyTorch, LightGBM, NumPy, pandas, scikit-learn and matplotlib, with the existing Snowflake Spark connector. Classic Spark compute with JVM access is required for verified atomic artifact publication; shared/serverless Spark Connect without JVM access is rejected. Local synthetic validation used LightGBM 4.6.0. A GPU is strongly recommended for the neural search; `device='auto'` resolves and records the actual device before creating the run identity. CPU may need several overnight resumptions. The full experiment is not a one-hour demonstration. Its default eight-hour budget starts after input loading and checks between training iterations and batches; blocking feature-selection and warehouse operations may exceed the target.
 
-Stage 01 checks frozen input identities, patient/snapshot separation, class support, raw AutoML provenance, monthly orientation and the two timing channels. Blank channel overrides auto-resolve only an unambiguous match. If a channel is ambiguous, supply its exact dictionary name in `EXACT_CHANNELS` consistently across notebooks.
+Stage 01 checks runtime imports, driver device/scratch availability, JVM access, frozen input identities, patient/snapshot separation, class support, raw AutoML provenance, monthly orientation and the two timing channels. It verifies the saved incumbent predictions against their existing lock and requires NLP_FUSION before the overnight search. It prints versions without pinning an unverified Databricks runtime. Blank channel overrides auto-resolve only an unambiguous match. If a channel is ambiguous, supply its exact dictionary name in `EXACT_CHANNELS` consistently across notebooks.
 
 Stage 02 searches 12 LightGBM configurations for each of the static and timing arms, and 8 NLP fusion configurations. Three patient-grouped outer TRAIN folds each use an inner patient-separated 80/20 split. Supervised feature selection is refitted inside each inner training set and again on each outer training set. It uses the existing grouped logistic proxy and feature-size grid, not the original full-TRAIN selected feature list. Fixed-round refits never use the external validation labels for stopping. Final configurations maximize mean inner Lift@10%; median inner rounds determine the final fit length. Final fits use seeds 42, 142 and 242.
 
@@ -28,7 +28,8 @@ The existing validation set has already informed development. Bootstrap interval
 
 The current raw-input provenance and reconstructed labels retain the limitations documented by the parent experiment. This notebook does not alter therapy definitions, eligibility, follow-up rules or labels. The proposed model improvements do not resolve those upstream questions.
 
-Local validation covers real LightGBM/PyTorch training on synthetic arrays, nested patient partitions, full artifact save/resume, reporting, corruption rejection, duplicate snapshot rejection, blend endpoints and deadline behavior. It does not establish runtime or clinical performance on the private Databricks dataset.
+Local validation covers real LightGBM/PyTorch training on synthetic arrays, nested patient partitions, interruption after a completed checkpoint, full artifact save/resume, reporting, corruption rejection, duplicate snapshot rejection, blend endpoints and deadline behavior. Structural validation checks all embedded checksums, source/module equality, unchanged parent configuration/loader, syntax and blank credentials. It does not establish runtime or clinical performance on the private Databricks dataset.
 
 Rebuild: `python -m experiments.evidence_challenger.build_notebooks`.
 Tests: `python -m unittest experiments.evidence_challenger.test_pipeline -v`.
+Delivery checks: `python -m experiments.evidence_challenger.validate_notebooks`.

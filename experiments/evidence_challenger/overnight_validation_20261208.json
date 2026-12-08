@@ -1,0 +1,28 @@
+{
+  "checked_on": "2026-12-08",
+  "test_command": "python -m unittest experiments.evidence_challenger.test_pipeline -v",
+  "tests": 3,
+  "result": "passed",
+  "coverage": [
+    "real synthetic LightGBM and PyTorch fitting",
+    "mid-search budget interruption and unchanged completed checkpoint",
+    "complete save/resume without refitting",
+    "patient-separated splits",
+    "paired reporting",
+    "corrupt artifact rejection",
+    "duplicate-key rejection",
+    "blend endpoints"
+  ],
+  "notebook_runtime_preflight": "CPU execution and missing-JVM rejection passed; no private tensors or warehouse queried",
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0+cpu",
+    "lightgbm": "4.6.0"
+  },
+  "modeling_source_sha256": "6320c391055fc394c3a3e7140675e30f7058b0223b0a23ebda731795fa5e86ab",
+  "private_databricks_run": "not executed",
+  "project_results": "pending",
+  "overnight_completion": "not guaranteed; cooperative eight-hour budget and resumable completed stages"
+}
