@@ -1,0 +1,56 @@
+{
+  "prepared_on": "2026-12-08",
+  "meeting_date": "2026-12-09",
+  "date_basis": "User explicitly confirmed tomorrow, 9th, Wednesday",
+  "title": "Deep Learning / AutoML Improvement Proof of Concept",
+  "structure": ["Cover", "Initial problem", "Experiments", "Performance", "Next steps", "Open Discussion"],
+  "speaker_notes": "Intentionally empty on all six slides at the user's request",
+  "transcript_scope": "Supplied call through 14:41 only",
+  "reference_deck": "reports/presentations/TAK861_Executive_20261216.pptx",
+  "reference_treatment": "Preserved the four discussion topics, palette, Arial typography, native chart and side-by-side implementation paths; added the user's cover and closing slide",
+  "result_source": "reports/experiment_summary.md",
+  "results": {
+    "validation_snapshots": 67969,
+    "validation_patients": 3919,
+    "validation_positive_snapshots": 1141,
+    "selected_snapshots_at_10_percent": 6797,
+    "static_lightgbm_lift": 2.532829,
+    "nlp_fusion_lift": 2.953506,
+    "relative_change_calculation": "(2.953506 / 2.532829 - 1) * 100",
+    "relative_change_display": "+16.6%",
+    "static_positive_captures": 289,
+    "nlp_positive_captures": 337
+  },
+  "illustrations": {
+    "status": "Synthetic examples, not actual patient features or predictions",
+    "monthly_counts": "[2, 1, 0, ..., 0], newest first, complete 12-month history assumed",
+    "static_fusion": "Counts plus existing current summary values; illustrative availability flag 1",
+    "availability_source": "experiments/automl_sequence/build_notebooks.py: STATIC_FUSION_static appends AUTOML_CURRENT_AVAILABLE",
+    "text": "sleep study occurs twice within one month; sublinear term frequency 1 + ln(2) = 1.693147, shown 1.69 before IDF and L2 normalisation",
+    "text_source": "experiments/fresh_cohort/nlp_features.py uses TfidfTransformer(norm='l2', sublinear_tf=True); docs/presentations/progress_20261124/slides.json documents the same example",
+    "timing": "Months since last study = 0 and active months = 2, consistent with the monthly counts",
+    "timing_source": "Prior detailed presentation's synthetic complete-history example and existing timing implementation"
+  },
+  "claim_boundaries": [
+    "Development validation selected checkpoints; TEST was not scored",
+    "Reported production lift about 4.5 is not a comparable verified baseline",
+    "Model and inputs both changed; feature-only benefit has not been isolated",
+    "Captures count patient-date snapshots, not unique patients",
+    "Process savings, reduced manual effort and faster turnaround are pilot goals and have not been measured",
+    "Current AutoML already uses patient history as summary features",
+    "Both implementation paths are proposals and combined challenger results remain pending",
+    "No private-data experiment was run for this deck update"
+  ],
+  "claude_review": {
+    "consulted_by": "Publishing agent through the open Claude application",
+    "conversation": "https://claude.ai/chat/92353b7b-7635-49fa-b707-c86ecd08d5b7",
+    "adopted": [
+      "Development findings and proposed pilot cover subtitle",
+      "Emphasise process automation as a goal rather than an achieved saving",
+      "Clarify current history summaries versus 12 monthly windows",
+      "Use test richer inputs rather than imply deployment is established",
+      "Retain development and production comparability limits"
+    ],
+    "editorial_decision": "Kept concrete synthetic examples, as requested, rather than replacing the examples with generic definitions"
+  }
+}

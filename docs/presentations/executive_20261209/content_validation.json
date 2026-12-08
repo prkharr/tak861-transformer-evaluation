@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-08",
+  "file": "reports\\presentations\\TAK861_Executive_20261209.pptx",
+  "sha256": "2ea3515d634c697a02fa4d521d064a21c438517aa11d3d6d3cec1a5b92153ae1",
+  "slide_count": 6,
+  "notes_text_count": 0,
+  "title": "Deep Learning / AutoML Improvement Proof of Concept",
+  "meeting_date": "2026-12-09",
+  "chart_values": [
+    2.532829,
+    2.953506
+  ],
+  "relative_lift_percent_display": 16.6,
+  "captured_positive_snapshots": [
+    289,
+    337
+  ],
+  "selected_snapshots": 6797,
+  "illustrative_repetition_weight": 1.69,
+  "final_slides_rendered_and_visually_reviewed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "private_data_experiments_run": false,
+  "native_powerpoint_test": "Opened without repair prompt; six slides, revised cover title/date and empty cover notes pane verified. Full native chart editing and slideshow navigation not re-tested."
+}
