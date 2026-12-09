@@ -12,6 +12,7 @@ The development challenger has **not yet been run on project data**. Its results
 | [Utilities](notebooks/utilities/README.md) | Optional feature selection and experiment tracking | Not prerequisites for the challenger. |
 | [Experiment summary](reports/experiment_summary.md) | Results, conclusions and pending work | Aggregate findings only; no patient data. |
 | [Latest presentation](reports/presentations/TAK861_Executive_20261209.pptx) | Six-slide discussion for 9 December 2026 | Cover, four discussion slides and Open Discussion; automation goals, concrete examples and a feature-first AutoML pilot. |
+| [Input representation examples](docs/TAK861_Input_Representations.xlsx) | Excel companion illustrating the four approaches | Synthetic examples for monthly counts, static fusion, NLP fusion and time-aware features. |
 | [Detailed presentation](reports/presentations/TAK861_Progress_20261201.pptx) | Reference and backup dated 1 December 2026 | Full experiment details, STAR narrative, business comparison and evaluation limitations. |
 | [Archive](archive/README.md) | Earlier notebook routes and superseded presentations | Historical reference, not the default run path. |
 
