@@ -1,3 +1,0 @@
-# Install the organization's approved CPU/CUDA PyTorch build before this file.
--r requirements.txt
-torch>=2.2,<3
